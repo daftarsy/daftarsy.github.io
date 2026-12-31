@@ -18,6 +18,7 @@ PAGES = {
  'french-2020x-scheme': '28-00 28-01 28-02', 'french-2020x-old-scheme': '28-03 28-04 28-05',
  'islamic-2024': '06-00', 'islamic-2024-sol': '06-01', 'islamic-2023': '15-00', 'islamic-2023-sol2': '15-02', 'islamic-2022': '23-00', 'christian-2022': '23-01',
  'islamic-2020': '31-00', 'islamic-2020-old': '31-01', 'islamic-2020-scheme': '31-02 31-03 31-04 31-05', 'islamic-2020-old-scheme': '31-06 31-07 31-08 31-09',
+ 'science-2021': 'r13-00 r13-01', 'english-2025': 'r52-01 r52-02', 'islamic-2026': 'r44-01', 'islamic-2025': 'r31-00', 'christian-2025': 'r25-ch',
  'islamic-2020x-scheme': '31-10 31-11 31-12 31-13', 'islamic-2020x-old-scheme': '31-14 31-15 31-16 31-17',
 }
 
