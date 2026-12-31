@@ -5,9 +5,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 SRC = HERE.parent / '9'
 RELEASE = 'https://github.com/daftarsy/daftarsy.github.io/releases/download/grade9/'
-M, N, C, D, K = 'minhaji', 'ninth', 'scans', 'drive', 'cuts'
+M, N, C, D, K, O = 'minhaji', 'ninth', 'scans', 'drive', 'cuts', 'ours'  # ours: حلولنا، من exam_papers.py بمجلد syria-grade9-site/src
 
-# (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول المدرّسين)
+# (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
 S = [
  ('الرياضيات', 'math',
   [('كتاب الجبر', M, '3779', 'algebra'), ('كتاب الهندسة', M, '3780', 'geometry'), ('دليل المعلم', M, '4251', 'math-teacher')],
@@ -18,9 +18,7 @@ S = [
    ('2023', N, '1k2xeUQL-rrQM-MbIXFr3oPq3_KF8qfUf'), ('2022', N, '1FTrXpND45RLlB4XW21jakU1RKiokTSqQ'), ('2021', D, '1QOBxpn79p4Gwq7wLP4gK65cEkDG5dt6S'), ('2020', N, '1rFmj1d4n9jcgXDpt6j25aGLpPlMmzoG3'), ('2020 الاستثنائية', K, 'math-2020x-scheme'),
    ('2019 كل المحافظات', N, '10gs-Fz9bV2JQqgRYy4bOQwpLAI8cgSb8'), ('2018 دمشق', M, '3908'), ('2018 حلب', M, '3904'), ('2018 حمص', M, '3906'),
    ('2018 حماة', M, '3905'), ('2018 إدلب', M, '3902'), ('2018 درعا', M, '3907'), ('2018 السويداء', M, '3903')],
-  [('2025', N, '1UXSfg-bJZLw3DAkfrHGQC2FK9RcRexm2'), ('2024', C, 'math-2024-sol'), ('2023', N, '1jCV7VJnGMWhL2nlrHSncsV9Bbban037Y'),
-   ('2022', N, '1EdyHlBoVPOr5jEVxK1RHVHbX1czShQ9E'), ('2022 حل تاني', N, '1ET4qcMpN7eSGfFBvsUrsE9OuY46aApFJ'), ('2021', N, '1-YQPOqS_9Ygli8OVPPa7tlf_wcDl-s_6'),
-   ('2021 حل تاني', N, '1ZEZzjGg2fFqwqW2jkf8poBTsBxcLgUWH')]),
+  [(str(y), O, f'math-{y}') for y in range(2025, 2020, -1)]),
  ('اللغة العربية', 'arabic',
   [('كتاب الطالب', K, 'arabic-book', 'arabic'), ('كتاب المدرّس', M, '4433', 'arabic-teacher')],
   [('2026', C, 'arabic-2026'), ('2025', D, '1tEEGbVL-OZv4hrCaB6SSg8_0lYz36ClX'), ('2024', C, 'arabic-2024'), ('2023', C, 'arabic-2023'),
@@ -126,7 +124,8 @@ def subject(title, key, books, papers, schemes, solutions):
         out.append(a(url, f'<b>{text}</b><span>{(SRC / src / f"{fid}.pdf").stat().st_size / 1e6:.1f} ميغا</span>'))
     return (f'<section id="{key}"><h2>{title}</h2><div class="books">{"".join(out)}</div>'
             + years(key, 'exam', 'أسئلة الدورات', papers) + years(key, 'scheme', 'سلالم التصحيح الرسمية', schemes)
-            + years(key, 'solution', 'حلول المدرّسين', solutions) + '</section>')
+            + years(key, 'answer', 'حلولنا', [r for r in solutions if r[1] == O])
+            + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + '</section>')
 
 body = ''.join(subject(*s) for s in S)
 count = dict(zip(('BOOKS', 'EXAMS', 'SCHEMES', 'SOLUTIONS'), (sum(len(s[i]) for s in S) for i in range(2, 6))))
