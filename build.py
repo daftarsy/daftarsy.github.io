@@ -92,7 +92,7 @@ S = [
    ('2021', K, 'islamic-2021-scheme'), ('2020', D, '1MY2MfUw5jzx8TDaXDzJC4OcAola49OXS'),
    ('2020 الاستثنائية', C, 'islamic-2020x-scheme'), ('2020 نظام قديم', D, '11CCV04DQ4sShqJKSuHY0fUrGlgTPoVK0'), ('2020 قديم استثنائية', C, 'islamic-2020x-old-scheme'), ('2020 مسيحية', D, '1fQI3YzP3YTPt-A098XokvWXggAcbbxMp'), ('2020 مسيحية استثنائية', K, 'christian-2020x-scheme'), ('2019 كل المحافظات', N, '1aPZKNJXjXQqMrlOgzoUEDNVPG5ZxG7jl'), ('2019 مسيحية كل المحافظات', D, '1urFH_KIl2wsPms8BCp8T2PTGrhilaEDf')],
   [('2024', C, 'islamic-2024-sol'), ('2023', N, '1grXwbIGCKw6OjTKBN8m5O1HmKVmxJ8qN'), ('2023 حل تاني', C, 'islamic-2023-sol2')]),
- ('اللغة الروسية', 'russian', [],
+ ('اللغة الروسية', 'russian', [('كتاب الطالب', K, 'russian-book', 'russian-book')],
   [('2026', K, 'russian-2026'), ('2025', D, '1ocmJTusBxdcxYY7Dbv8StHdL0z_pnITS'), ('2021', K, 'russian-2021')],
   [('2022', K, 'russian-2022-scheme'), ('2020', D, '1JdChmxHIG5NiZE-eNVZCAdXVCSvJsVkV'), ('2020 الاستثنائية', K, 'russian-2020x-scheme')], []),
  ('تكنولوجيا المعلومات', 'ict',
