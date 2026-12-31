@@ -116,7 +116,9 @@ def years(key, kind, title, rows):
     for text, src, fid in rows:
         y = text[:4]
         seen[y] = seen.get(y, 0) + 1
-        chips.append(a(link(src, fid, f'{key}-{kind}-{y}-{seen[y]}.pdf'), text))
+        pdf = link(src, fid, f'{key}-{kind}-{y}-{seen[y]}.pdf')
+        # أوراقنا إلها صفحة قراءة بمجلد r من syria-grade9-site/src/web.py
+        chips.append(f'<span class="two">{a(f"r/{fid}.html", text)}<a href="{html.escape(pdf)}" aria-label="تحميل {text} PDF">PDF</a></span>' if src == O else a(pdf, text))
     return f'<h3>{title}</h3><p class="years {kind}">{"".join(chips)}</p>' if rows else ''
 
 def subject(title, key, books, papers, schemes, solutions):
