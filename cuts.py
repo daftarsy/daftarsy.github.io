@@ -22,6 +22,7 @@ CUTS = {
  'french-2025-scheme': ('1-86qMhE1hx-hLN7n2IfPA6qeCcxCS9yd', '2 1'), 'french-2024-scheme': ('1OSXMAOnCE5a7IxoX8c69QpYev9XxoAz_', '2 1'), 'french-2022-old-scheme': (Y22, '1-3'),
  'christian-2020': (Q20, '15'), 'christian-2022-scheme': (Y22, '7-9'), 'christian-2022-old-scheme': (Y22, '69-72'),
  'islamic-2021-scheme': ('1KCUFcq6V4XtVJdjpwazbRssIonSld-Mq', '2 3 1'), 'christian-2020x-scheme': (X20, '93-96'),
+ 'french-book': ('tg-ssc_tasea-4184', '2-93'), 'french-activity-book': ('tg-ssc_tasea-4185', '2-57'), 'biology-book': ('tg-ssc_tasea-4178', '2-233'),
  'russian-book': ('tg-ssc_tasea-4186', '2-97'), 'russian-2026': ('1uIu-Ec2-uYuGrnRbaLxdbwi05UGd4jtF', '2 1'), 'russian-2021': ('1FBcsYBc3PB_roPX5Lf0R1LI1G756rx1G', '2 1'),
  'russian-2022-scheme': (Y22, '91-93'), 'russian-2020x-scheme': (X20, '27-30'),
 }
