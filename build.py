@@ -20,7 +20,7 @@ S = [
    ('2023', O, 'math-2023-scheme'), ('2022', O, 'math-2022-scheme'), ('2021', O, 'math-2021-scheme'), ('2020', O, 'math-2020-scheme'), ('2020 الاستثنائية', O, 'math-2020x-scheme'),
    *((f'2019 {g}', O, f'math-2019-{k}-scheme') for k, g in G19), ('2019 طرطوس المكفوفون', O, 'math-2019-blind-scheme'), ('2018 دمشق', O, 'math-2018-damascus-scheme'), ('2018 حلب', O, 'math-2018-aleppo-scheme'), ('2018 حمص', O, 'math-2018-homs-scheme'),
    ('2018 حماة', O, 'math-2018-hama-scheme'), ('2018 إدلب', O, 'math-2018-idlib-scheme'), ('2018 درعا', O, 'math-2018-daraa-scheme'), ('2018 السويداء', O, 'math-2018-sweida-scheme')],
-  [(str(y), O, f'math-{y}') for y in range(2025, 2020, -1)]),
+  [*((str(y), O, f'math-{y}') for y in range(2025, 2020, -1)), *((f'2019 {g}', O, f'math-2019-{k}-solution') for k, g in G19)]),
  ('اللغة العربية', 'arabic',
   [('كتاب الطالب', K, 'arabic-book', 'arabic'), ('كتاب المدرّس', M, '4433', 'arabic-teacher')],
   [('2026', C, 'arabic-2026'), ('2025', D, '1tEEGbVL-OZv4hrCaB6SSg8_0lYz36ClX'), ('2024', C, 'arabic-2024'), ('2023', C, 'arabic-2023'),
