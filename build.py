@@ -76,15 +76,14 @@ S = [
    ('2020 الاستثنائية', C, 'french-2020x-scheme'), ('2020 قديم استثنائية', C, 'french-2020x-old-scheme'),
    ('2020', D, '1JjrCSaCG69Z-_l5OjQ3NLXYhQN6JCAhZ'), ('2020 نظام قديم', D, '17KAZjYc39X7EQcnSYSlECdHb_ZuObzku'), ('2019 كل المحافظات', D, '1g3WJNjXumrIgK8-VyO5Epcqg7ZKz8DLG')],
   [('2024', N, '1ybfOM3pDeNA-_ksgg0RfxtXtBrTYXT1a'), ('2023', N, '1hQf67YIL-dkdT-sYXNC5H17bmxNIpeY3')]),
- ('التربية الدينية', 'islamic',
+ ('التربية الإسلامية', 'islamic',
   [('كتاب التربية الإسلامية', K, 'islamic-book', 'islamic')],
-  [('2026', C, 'islamic-2026'), ('2026 مسيحية (طرفها مقصوص)', D, '1fvkA-VUqg6Rb8FUBkprE1xjKYirquwtm'), ('2025', C, 'islamic-2025'), ('2025 مسيحية', C, 'christian-2025'), ('2024', C, 'islamic-2024'), ('2023', C, 'islamic-2023'), ('2022', C, 'islamic-2022'),
-   ('2022 مسيحية', C, 'christian-2022'), ('2021', D, '14XkcL8Iv-2KERDg3c07hKGxJLt7hnV-w'), ('2021 مسيحية', D, '154n8UxcPX-6CIV2l_38gfXN3P1Ba1AhT'), ('2020', C, 'islamic-2020'), ('2020 نظام قديم', C, 'islamic-2020-old'), ('2020 مسيحية', K, 'christian-2020'),
-   ('2019 كل المحافظات', N, '1KEvF-y6eshD3bNuA0PnBmGxuQAGN5r_M'), ('2019 مسيحية كل المحافظات', D, '1-EGiJdxiCMHLqROyNXIvbZXWWl43EUQG')],
-  [('2025', D, '1pkj8epMsWyICkb31BSKE11BUUKA-u8I8'), ('2023', N, '1hN2R2VIORbRiXI7hfg3qhEoroV_3rNlI'), ('2022', N, '1IFfvhHrM6FDsIMOH1VRE7JaKI1N2-Gfx'), ('2022 مسيحية', K, 'christian-2022-scheme'), ('2022 مسيحية نظام قديم', K, 'christian-2022-old-scheme'),
-   ('2021', K, 'islamic-2021-scheme'), ('2020', D, '1MY2MfUw5jzx8TDaXDzJC4OcAola49OXS'),
-   ('2020 الاستثنائية', C, 'islamic-2020x-scheme'), ('2020 نظام قديم', D, '11CCV04DQ4sShqJKSuHY0fUrGlgTPoVK0'), ('2020 قديم استثنائية', C, 'islamic-2020x-old-scheme'), ('2020 مسيحية', D, '1fQI3YzP3YTPt-A098XokvWXggAcbbxMp'), ('2020 مسيحية استثنائية', K, 'christian-2020x-scheme'), ('2019 كل المحافظات', N, '1aPZKNJXjXQqMrlOgzoUEDNVPG5ZxG7jl'), ('2019 مسيحية كل المحافظات', D, '1urFH_KIl2wsPms8BCp8T2PTGrhilaEDf')],
+  [('2026', C, 'islamic-2026'), ('2025', C, 'islamic-2025'), ('2024', C, 'islamic-2024'), ('2023', C, 'islamic-2023'), ('2022', C, 'islamic-2022'), ('2021', D, '14XkcL8Iv-2KERDg3c07hKGxJLt7hnV-w'), ('2020', C, 'islamic-2020'), ('2020 نظام قديم', C, 'islamic-2020-old'), ('2019 كل المحافظات', N, '1KEvF-y6eshD3bNuA0PnBmGxuQAGN5r_M')],
+  [('2025', D, '1pkj8epMsWyICkb31BSKE11BUUKA-u8I8'), ('2023', N, '1hN2R2VIORbRiXI7hfg3qhEoroV_3rNlI'), ('2022', N, '1IFfvhHrM6FDsIMOH1VRE7JaKI1N2-Gfx'), ('2021', K, 'islamic-2021-scheme'), ('2020', D, '1MY2MfUw5jzx8TDaXDzJC4OcAola49OXS'), ('2020 الاستثنائية', C, 'islamic-2020x-scheme'), ('2020 نظام قديم', D, '11CCV04DQ4sShqJKSuHY0fUrGlgTPoVK0'), ('2020 قديم استثنائية', C, 'islamic-2020x-old-scheme'), ('2019 كل المحافظات', N, '1aPZKNJXjXQqMrlOgzoUEDNVPG5ZxG7jl')],
   [('2024', C, 'islamic-2024-sol'), ('2023', N, '1grXwbIGCKw6OjTKBN8m5O1HmKVmxJ8qN'), ('2023 حل تاني', C, 'islamic-2023-sol2')]),
+ ('التربية المسيحية', 'christian', [],
+  [('2026 (طرفها مقصوص)', D, '1fvkA-VUqg6Rb8FUBkprE1xjKYirquwtm'), ('2025', C, 'christian-2025'), ('2022', C, 'christian-2022'), ('2021', D, '154n8UxcPX-6CIV2l_38gfXN3P1Ba1AhT'), ('2020', K, 'christian-2020'), ('2019 كل المحافظات', D, '1-EGiJdxiCMHLqROyNXIvbZXWWl43EUQG')],
+  [('2022', K, 'christian-2022-scheme'), ('2022 نظام قديم', K, 'christian-2022-old-scheme'), ('2020', D, '1fQI3YzP3YTPt-A098XokvWXggAcbbxMp'), ('2020 الاستثنائية', K, 'christian-2020x-scheme'), ('2019 كل المحافظات', D, '1urFH_KIl2wsPms8BCp8T2PTGrhilaEDf')], []),
  ('اللغة الروسية', 'russian', [('كتاب الطالب', K, 'russian-book', 'russian-book')],
   [('2026', K, 'russian-2026'), ('2025', D, '1ocmJTusBxdcxYY7Dbv8StHdL0z_pnITS'), ('2021', K, 'russian-2021')],
   [('2022', K, 'russian-2022-scheme'), ('2020', D, '1JdChmxHIG5NiZE-eNVZCAdXVCSvJsVkV'), ('2020 الاستثنائية', K, 'russian-2020x-scheme')], []),
@@ -119,7 +118,7 @@ def subject(title, key, books, papers, schemes, solutions):
     for text, src, fid, name in books:
         url = link(src, fid, f'{key}-book-{name}.pdf')
         out.append(a(url, f'<b>{text}</b><span>{(SRC / src / f"{fid}.pdf").stat().st_size / 1e6:.1f} ميغا</span>'))
-    return (f'<section id="{key}"><h2>{title}</h2><div class="books">{"".join(out)}</div>'
+    return (f'<section id="{key}"><h2>{title}</h2>' + (f'<div class="books">{"".join(out)}</div>' if out else '')
             + years(key, 'exam', 'أسئلة الدورات', papers) + years(key, 'scheme', 'سلالم التصحيح الرسمية', schemes)
             + years(key, 'answer', 'حلولنا', [r for r in solutions if r[1] == O])
             + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + '</section>')
