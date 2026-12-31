@@ -1,5 +1,5 @@
 """يرفع الملفات الناقصة على إصدار grade9: python upload.py"""
-import json, subprocess, urllib.error, urllib.request
+import hashlib, json, subprocess, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from build import FILES
 
@@ -27,7 +27,7 @@ def assets():
         page += 1
     return out
 
-ok = lambda x, path: x['state'] == 'uploaded' and x['size'] == path.stat().st_size
+ok = lambda x, path: x['state'] == 'uploaded' and x['digest'] == 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest()
 
 def put(item):
     name, path = item
