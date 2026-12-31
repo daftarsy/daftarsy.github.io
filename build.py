@@ -7,16 +7,18 @@ SRC = HERE.parent / '9'
 RELEASE = 'https://github.com/daftarsy/daftarsy.github.io/releases/download/grade9/'
 M, N, C, D, K, O = 'minhaji', 'ninth', 'scans', 'drive', 'cuts', 'ours'  # ours: حلولنا، من exam_papers.py بمجلد syria-grade9-site/src
 
+G19 = [('damascus', 'دمشق'), ('rif', 'ريف دمشق'), ('aleppo', 'حلب'), ('homs', 'حمص'), ('hama', 'حماة'), ('latakia', 'اللاذقية'), ('tartus', 'طرطوس'),
+       ('daraa', 'درعا'), ('quneitra', 'القنيطرة'), ('hasakah', 'الحسكة'), ('raqqa', 'الرقة'), ('sweida', 'السويداء'), ('deir', 'دير الزور'), ('idlib', 'إدلب')]
 # (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
 S = [
  ('الرياضيات', 'math',
   [('كتاب الجبر', M, '3779', 'algebra'), ('كتاب الهندسة', M, '3780', 'geometry'), ('دليل المعلم', M, '4251', 'math-teacher')],
   [('2026', O, 'math-2026-exam'), ('2025', O, 'math-2025-exam'), ('2024', O, 'math-2024-exam'),
    ('2023', O, 'math-2023-exam'), ('2022', O, 'math-2022-exam'), ('2021', O, 'math-2021-exam'), ('2021 الاستثنائية', O, 'math-2021x-exam'),
-   ('2020', O, 'math-2020-exam'), ('2019 كل المحافظات مع الحل', N, '1POfDP4QQqBDGUh2xoeL_KDmmjXM17s_f')],
+   ('2020', O, 'math-2020-exam'), *((f'2019 {g}', O, f'math-2019-{k}-exam') for k, g in G19)],
   [('2026', O, 'math-2026-scheme'), ('2025', O, 'math-2025-scheme'), ('2024', O, 'math-2024-scheme'),
    ('2023', O, 'math-2023-scheme'), ('2022', O, 'math-2022-scheme'), ('2021', O, 'math-2021-scheme'), ('2020', O, 'math-2020-scheme'), ('2020 الاستثنائية', O, 'math-2020x-scheme'),
-   ('2019 كل المحافظات', N, '10gs-Fz9bV2JQqgRYy4bOQwpLAI8cgSb8'), ('2018 دمشق', M, '3908'), ('2018 حلب', M, '3904'), ('2018 حمص', M, '3906'),
+   *((f'2019 {g}', O, f'math-2019-{k}-scheme') for k, g in G19), ('2019 طرطوس المكفوفون', O, 'math-2019-blind-scheme'), ('2018 دمشق', M, '3908'), ('2018 حلب', M, '3904'), ('2018 حمص', M, '3906'),
    ('2018 حماة', M, '3905'), ('2018 إدلب', M, '3902'), ('2018 درعا', M, '3907'), ('2018 السويداء', M, '3903')],
   [(str(y), O, f'math-{y}') for y in range(2025, 2020, -1)]),
  ('اللغة العربية', 'arabic',
