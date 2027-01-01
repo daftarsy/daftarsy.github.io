@@ -17,6 +17,7 @@ def ours(subject, kind, *years):
         if y == '2019': o += [(f'2019 {g}', O, f'{subject}-2019-{k}-{kind}') for k, g in G19]
         else: o.append((f'{y[:4]} {SESSION[y[4:].strip("-")]}' if y[4:] else y, O, f'{subject}-{y}-{kind}'))
     return o
+FR = '2026 2025 2024 2023 2023-old 2022 2022-old 2021 2020 2020-old 2019'.split()
 LANG = '2026 2025 2024 2023 2022 2022-old 2021 2020 2019'.split()
 # (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
 S = [
@@ -58,16 +59,10 @@ S = [
   [*((str(y), O, f'social-{y}-solution') for y in range(2026, 2019, -1)), ('2020 الاستثنائية', O, 'social-2020x-solution'), ('2020 نظام قديم', O, 'social-2020-old-solution'), *((f'2019 {g}', O, f'social-2019-{k}-solution') for k, g in G19)]),
  ('اللغة الإنكليزية', 'english',
   [('كتاب الطالب', M, '3782', 'english'), ('كتاب الأنشطة', M, '3783', 'english-activity')],
-  ours('english', 'exam', *LANG), ours('english', 'scheme', *LANG[1:], '2020x'), ours('english', 'solution', *LANG)),
+  ours('english', 'exam', *LANG, '2020x'), ours('english', 'scheme', *LANG[1:], '2020x'), ours('english', 'solution', *LANG, '2020x')),
  ('اللغة الفرنسية', 'french',
   [('كتاب الطالب', K, 'french-book', 'french'), ('كتاب الأنشطة', K, 'french-activity-book', 'french-activity')],
-  [('2026', D, '1W-uClpBtV6uZ39E9xMcOErnPpvPSQERR'), ('2025', K, 'french-2025'), ('2024', C, 'french-2024'), ('2023', C, 'french-2023'), ('2023 نظام قديم', C, 'french-2023-old'),
-   ('2022', C, 'french-2022'), ('2022 نظام قديم', C, 'french-2022-old'),
-   ('2021', D, '1EsNhYWHUZ3cFliannyjCvCFUcd0TwpMi'), ('2020', K, 'french-2020'), ('2020 نظام قديم', K, 'french-2020-old'), ('2019 كل المحافظات', D, '1qohHAfP_OX0NrHt_qGXf6U3s_bqzCviz')],
-  [('2026 (أول صفحة)', D, '170-A1OPg-J1osSueYeF8vc7-_jF0C_B3'), ('2025', K, 'french-2025-scheme'), ('2024', K, 'french-2024-scheme'), ('2023', N, '1iOduc5lII-Ja1-maqwZZuvFEENtX_87U'), ('2022', N, '1K7HaxRnF0NTuidhVcG-W8nyZ-GvzPQCS'), ('2022 نظام قديم', K, 'french-2022-old-scheme'), ('2021', D, '1c82bHSqnPpxSMTzx_iMKF0NSv0ztQE-2'),
-   ('2020 الاستثنائية', C, 'french-2020x-scheme'), ('2020 قديم استثنائية', C, 'french-2020x-old-scheme'),
-   ('2020', D, '1JjrCSaCG69Z-_l5OjQ3NLXYhQN6JCAhZ'), ('2020 نظام قديم', D, '17KAZjYc39X7EQcnSYSlECdHb_ZuObzku'), ('2019 كل المحافظات', D, '1g3WJNjXumrIgK8-VyO5Epcqg7ZKz8DLG')],
-  [('2024', N, '1ybfOM3pDeNA-_ksgg0RfxtXtBrTYXT1a'), ('2023', N, '1hQf67YIL-dkdT-sYXNC5H17bmxNIpeY3')]),
+  ours('french', 'exam', *FR), [('2026 (أول صفحة)', O, 'french-2026-scheme'), *ours('french', 'scheme', *(y for y in FR[1:] if y != '2023-old'), '2020x', '2020x-old')], ours('french', 'solution', *FR)),
  ('التربية الإسلامية', 'islamic',
   [('كتاب التربية الإسلامية', K, 'islamic-book', 'islamic')],
   [('2026', C, 'islamic-2026'), ('2025', C, 'islamic-2025'), ('2024', C, 'islamic-2024'), ('2023', C, 'islamic-2023'), ('2022', C, 'islamic-2022'), ('2021', D, '14XkcL8Iv-2KERDg3c07hKGxJLt7hnV-w'), ('2020', C, 'islamic-2020'), ('2020 نظام قديم', C, 'islamic-2020-old'), ('2019 كل المحافظات', N, '1KEvF-y6eshD3bNuA0PnBmGxuQAGN5r_M')],
