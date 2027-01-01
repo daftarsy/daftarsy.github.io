@@ -69,6 +69,13 @@ S = [
   [('كتاب الطالب', M, '3848', 'ict'), ('كتاب المدرّس', M, '4437', 'ict-teacher')], [], [], []),
 ]
 
+# حل أسئلة آخر كل وحدة: (الكتاب, بداية اسم الملف, عدد الوحدات أو أسماؤها)، ومن units_*.py. العربي والإسلامية أسئلتهن جوّا الدروس، والمسيحية ما إلها كتاب عنا
+U = {'math': [('الجبر', 'alg', 6), ('الهندسة', 'geo', 4)], 'science': [('الفيزياء والكيمياء', 'phy', 6), ('علم الأحياء', 'bio', 4)], 'social': [('التاريخ', 'his', 5), ('الجغرافية', 'geg', 5)],
+     'english': [('', 'eng', ('Review 1 (كتاب الطالب)', 'Progress Test 1 (كتاب الأنشطة)', 'Review 2 (كتاب الطالب)', 'Progress Test 2 (كتاب الأنشطة)'))], 'french': [('كتاب الأنشطة', 'fra', 6)], 'russian': [('', 'rus', ('أسئلة المراجعة',))], 'ict': [('', 'ict', 6)]}
+# أسئلة تدريب من عنا حسب المواضيع الأكثر تكراراً: من drill_*.py
+T = {'math': [('الرياضيات', 'maths')], 'science': [('الفيزياء والكيمياء', 'physics'), ('علم الأحياء', 'biology')], 'social': [('التاريخ', 'history'), ('الجغرافية', 'geography')],
+     **{k: [('ورقة التدريب', k)] for k in 'arabic english french islamic christian russian'.split()}}
+
 FILES = {}  # اسم الملف عنا -> مكانه عالجهاز
 
 def link(src, fid, name):
@@ -81,14 +88,25 @@ def link(src, fid, name):
 def a(url, text):
     return f'<a href="{html.escape(url)}">{text}</a>'
 
+def both(fid, pdf, text):
+    # أوراقنا إلها صفحة قراءة بمجلد r من syria-grade9-site/src/web.py
+    return f'<span class="two">{a(f"r/{fid}.html", text)}<a href="{html.escape(pdf)}" aria-label="تحميل {text} PDF">PDF</a></span>'
+
+def extra(key):
+    row = lambda kind, title, rows: f'<h3>{title}</h3><p class="years {kind}">' + ''.join(both(fid, link(O, fid, f'{key}-{kind}-{fid}.pdf'), text) for text, fid in rows) + '</p>'
+    o = ''
+    for book, pre, n in U.get(key, []):
+        names = [f'الوحدة {i}' for i in range(1, n + 1)] if isinstance(n, int) else n
+        o += row('unit', 'حل أسئلة آخر الوحدات' + (f': {book}' if book else ''), [(t, f'{pre}-u{i}') for i, t in enumerate(names, 1)])
+    return o + (row('drill', 'أسئلة تدريب مع أجوبتها <small>(من عنا، حسب المواضيع الأكثر تكراراً بالدورات)</small>', [(t, f'{k}-drill') for t, k in T[key]]) if key in T else '')
+
 def years(key, kind, title, rows):
     chips, seen = [], {}
     for text, src, fid in rows:
         y = text[:4]
         seen[y] = seen.get(y, 0) + 1
         pdf = link(src, fid, f'{key}-{kind}-{y}-{seen[y]}.pdf')
-        # أوراقنا إلها صفحة قراءة بمجلد r من syria-grade9-site/src/web.py
-        chips.append(f'<span class="two">{a(f"r/{fid}.html", text)}<a href="{html.escape(pdf)}" aria-label="تحميل {text} PDF">PDF</a></span>' if src == O else a(pdf, text))
+        chips.append(both(fid, pdf, text) if src == O else a(pdf, text))
     return f'<h3>{title}</h3><p class="years {kind}">{"".join(chips)}</p>' if rows else ''
 
 def subject(title, key, books, papers, schemes, solutions):
@@ -99,10 +117,10 @@ def subject(title, key, books, papers, schemes, solutions):
     return (f'<section id="{key}"><h2>{title}</h2>' + (f'<div class="books">{"".join(out)}</div>' if out else '')
             + years(key, 'exam', 'أسئلة الدورات', papers) + years(key, 'scheme', 'سلالم التصحيح الرسمية', schemes)
             + years(key, 'answer', 'حلولنا', [r for r in solutions if r[1] == O])
-            + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + '</section>')
+            + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + extra(key) + '</section>')
 
 body = ''.join(subject(*s) for s in S)
-count = dict(zip(('BOOKS', 'EXAMS', 'SCHEMES', 'SOLUTIONS'), (sum(len(s[i]) for s in S) for i in range(2, 6))))
+count = dict(zip(('BOOKS', 'EXAMS', 'SCHEMES', 'SOLUTIONS'), (sum(len(s[i]) for s in S) for i in range(2, 6))), UNITS=sum(n if isinstance(n, int) else len(n) for b in U.values() for *_, n in b), DRILLS=sum(map(len, T.values())))
 page = (HERE / 'template.html').read_text(encoding='utf-8')
 for k, v in {'BODY': body, 'NAV': ''.join(a('#' + s[1], s[0]) for s in S), **count}.items():
     assert '{{' + k + '}}' in page, k
