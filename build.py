@@ -20,6 +20,7 @@ def ours(subject, kind, *years):
 FR = '2026 2025 2024 2023 2023-old 2022 2022-old 2021 2020 2020-old 2019'.split()
 ISL = '2026 2025 2024 2023 2022 2021 2020 2020x 2020-old 2019'.split()
 LANG = '2026 2025 2024 2023 2022 2022-old 2021 2020 2019'.split()
+CHR = lambda kind, *years: [r for r in ours('christian', kind, *(() if kind == 'scheme' else ('2026', '2025')), *years) if not any(g in r[2] for g in ('deir', 'idlib', *(() if kind == 'scheme' else ('raqqa',))))]  # 2019: إدلب ودير الزور ما عنا إلهن شي، والرقة بس سلّم
 AR = lambda kind: [r for r in ours('arabic', kind, '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2019') if 'quneitra' not in r[2]]  # ورقة القنيطرة 2019 ناقصة
 # (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
 S = [
@@ -35,7 +36,7 @@ S = [
   [*((str(y), O, f'math-{y}-solution') for y in range(2026, 2020, -1)), ('2021 الاستثنائية', O, 'math-2021x-solution'), ('2020', O, 'math-2020-solution'), ('2020 الاستثنائية', O, 'math-2020x-solution'), *((f'2019 {g}', O, f'math-2019-{k}-solution') for k, g in G19), *((f'2018 {g}', O, f'math-2018-{k}-solution') for k, g in G19 if k not in ('raqqa', 'deir'))]),
  ('اللغة العربية', 'arabic',
   [('كتاب الطالب', K, 'arabic-book', 'arabic'), ('كتاب المدرّس', M, '4433', 'arabic-teacher')],
-  AR('exam'), [('2026', O, 'arabic-2026-scheme'), ('2025', O, 'arabic-2025-scheme'), *ours('arabic', 'scheme', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2020x-old', '2019'), *((f'2018 {g}', O, f'arabic-2018-{k}-scheme') for k, g in G19 if k in 'damascus aleppo homs hama idlib daraa sweida deir'.split())], AR('solution')),
+  AR('exam'), [('2026', O, 'arabic-2026-scheme'), ('2025 (أول صفحة)', O, 'arabic-2025-scheme'), *ours('arabic', 'scheme', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2020x-old', '2019'), *((f'2018 {g}', O, f'arabic-2018-{k}-scheme') for k, g in G19 if k in 'damascus aleppo homs hama idlib daraa sweida deir'.split())], AR('solution')),
  ('العلوم العامة', 'science',
   [('كتاب الفيزياء والكيمياء', K, 'physics-chemistry-book', 'physics-chemistry'), ('كتاب علم الأحياء والأرض', K, 'biology-book', 'biology'), ('دليل مدرّس الأحياء', M, '4422', 'biology-teacher')],
   [('2026', O, 'science-2026-exam'), ('2025', O, 'science-2025-exam'), ('2024', O, 'science-2024-exam'), ('2023', O, 'science-2023-exam'), ('2022', O, 'science-2022-exam'), ('2021', O, 'science-2021-exam'),
@@ -61,8 +62,7 @@ S = [
   [('كتاب التربية الإسلامية', K, 'islamic-book', 'islamic')],
   ours('islamic', 'exam', *ISL), [r for r in ours('islamic', 'scheme', '2025', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2020x-old', '2019') if 'raqqa' not in r[2]], ours('islamic', 'solution', *ISL)),  # سلّم الرقة 2019 ناقص
  ('التربية المسيحية', 'christian', [],
-  [('2026 (طرفها مقصوص)', D, '1fvkA-VUqg6Rb8FUBkprE1xjKYirquwtm'), ('2025', C, 'christian-2025'), ('2022', C, 'christian-2022'), ('2021', D, '154n8UxcPX-6CIV2l_38gfXN3P1Ba1AhT'), ('2020', K, 'christian-2020'), ('2019 كل المحافظات', D, '1-EGiJdxiCMHLqROyNXIvbZXWWl43EUQG')],
-  [('2022', K, 'christian-2022-scheme'), ('2022 نظام قديم', K, 'christian-2022-old-scheme'), ('2020', D, '1fQI3YzP3YTPt-A098XokvWXggAcbbxMp'), ('2020 الاستثنائية', K, 'christian-2020x-scheme'), ('2019 كل المحافظات', D, '1urFH_KIl2wsPms8BCp8T2PTGrhilaEDf')], []),
+  CHR('exam', '2022', '2021', '2020', '2019'), CHR('scheme', '2022', '2022-old', '2020', '2020x', '2019'), CHR('solution', '2022', '2021', '2020', '2019')),
  ('اللغة الروسية', 'russian', [('كتاب الطالب', K, 'russian-book', 'russian-book')],
   [('2026', K, 'russian-2026'), ('2025', D, '1ocmJTusBxdcxYY7Dbv8StHdL0z_pnITS'), ('2021', K, 'russian-2021')],
   [('2022', K, 'russian-2022-scheme'), ('2020', D, '1JdChmxHIG5NiZE-eNVZCAdXVCSvJsVkV'), ('2020 الاستثنائية', K, 'russian-2020x-scheme')], []),
