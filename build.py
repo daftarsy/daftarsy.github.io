@@ -100,7 +100,7 @@ def both(fid, pdf, text):
     # أوراقنا إلها صفحة قراءة بمجلد r من syria-grade9-site/src/web.py
     return f'<span class="two">{a(f"r/{fid}.html", text)}<a href="{html.escape(pdf)}" aria-label="تحميل {text} PDF">PDF</a></span>'
 
-LESSONS = dict(math=(('الجبر', 'algebra', 6), ('الهندسة', 'geometry', 4)), science=(('الفيزياء والكيمياء', 'physics', 6), ('علم الأحياء', 'biology', 4)))
+LESSONS = dict(math=(('الجبر', 'algebra', 6), ('الهندسة', 'geometry', 4)), science=(('الفيزياء والكيمياء', 'physics', 6), ('علم الأحياء', 'biology', 4)), social=(('التاريخ', 'history', 5), ('الجغرافية', 'geography', 5)))
 def extra(key):
     row = lambda kind, title, rows: f'<h3>{title}</h3><p class="years {kind}">' + ''.join(both(fid, link(O, fid, f'{key}-{kind}-{fid}.pdf'), text) for text, fid in rows) + '</p>'
     o = ''.join(row('lesson', f'شرح {book} وحدة وحدة <small>(شرح، وحل الكتاب، وأسئلة الدورات، وآخر صفحة ملخّص)</small>', [(f'الوحدة {i}', f'{stem}-unit{i}') for i in range(1, n + 1)]) for book, stem, n in LESSONS.get(key, ()))
