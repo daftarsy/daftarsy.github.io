@@ -69,12 +69,20 @@ S = [
   [('كتاب الطالب', M, '3848', 'ict'), ('كتاب المدرّس', M, '4437', 'ict-teacher')], [], [], []),
 ]
 
-# حل أسئلة آخر كل وحدة: (الكتاب, بداية اسم الملف, عدد الوحدات أو أسماؤها)، ومن units_*.py. العربي والإسلامية أسئلتهن جوّا الدروس، والمسيحية ما إلها كتاب عنا
+ISLAMIC = ('القرآن الكريم', 'الحديث الشريف', 'العقيدة', 'العبادات', 'الأخلاق', 'السيرة والقدوة')
+# حل أسئلة آخر كل وحدة: (الكتاب, بداية اسم الملف, عدد الوحدات أو أسماؤها)، ومن units_*.py. الإسلامية مع أسئلة كل الدروس، والعربي إله نماذج القصائد تحت، والمسيحية ما إلها كتاب عنا
 U = {'math': [('الجبر', 'alg', 6), ('الهندسة', 'geo', 4)], 'science': [('الفيزياء والكيمياء', 'phy', 6), ('علم الأحياء', 'bio', 4)], 'social': [('التاريخ', 'his', 5), ('الجغرافية', 'geg', 5)],
-     'english': [('', 'eng', ('Review 1 (كتاب الطالب)', 'Progress Test 1 (كتاب الأنشطة)', 'Review 2 (كتاب الطالب)', 'Progress Test 2 (كتاب الأنشطة)'))], 'french': [('كتاب الأنشطة', 'fra', 6)], 'russian': [('', 'rus', ('أسئلة المراجعة',))], 'ict': [('', 'ict', 6)]}
+     'english': [('', 'eng', ('Review 1 (كتاب الطالب)', 'Progress Test 1 (كتاب الأنشطة)', 'Review 2 (كتاب الطالب)', 'Progress Test 2 (كتاب الأنشطة)'))], 'french': [('كتاب الأنشطة', 'fra', 6)], 'russian': [('', 'rus', ('أسئلة المراجعة',))], 'ict': [('', 'ict', 6)],
+     'islamic': [('', 'isl', ISLAMIC)]}
 # أسئلة تدريب من عنا حسب المواضيع الأكثر تكراراً: من drill_*.py
 T = {'math': [('الرياضيات', 'maths')], 'science': [('الفيزياء والكيمياء', 'physics'), ('علم الأحياء', 'biology')], 'social': [('التاريخ', 'history'), ('الجغرافية', 'geography')],
      **{k: [('ورقة التدريب', k)] for k in 'arabic english french islamic christian russian'.split()}}
+
+# نماذج امتحانية من عنا لكل قصيدة من كتاب العربي: من drill_arabic.py. يلي ما إجت بالدورات إلها نموذجين
+MODELS = [(f'{name} {i}' if n > 1 else name, f'{stem}-{i}') for name, stem, n in (
+    ('ملحمة ميسلون', 'maysaloun', 2), ('التوءمان', 'tawaman', 2), ('سأقاوم', 'saqawim', 2), ('المعلّم', 'muallim', 2), ('شيم عربيّة', 'shiyam', 2), ('الشاعر الصبّ', 'sabb', 2), ('يا قلب', 'qalb', 2), ('الفاتنة', 'fatina', 2),
+    ('رفيقة الدرب', 'darb', 2), ('مناجاة طائر', 'tair', 2), ('مدينة الغد', 'ghad', 2), ('الناعورة', 'naoura', 1), ('روائع الآثار', 'athar', 1), ('روعة البيان', 'bayan', 1), ('اليوم الأغرّ', 'aghar', 1),
+    ('الأمّ', 'umm', 1), ('وذي رحم', 'rahim', 1), ('تحيّة إلى الشباب', 'shabab', 1)) for i in range(1, n + 1)]
 
 FILES = {}  # اسم الملف عنا -> مكانه عالجهاز
 
@@ -97,7 +105,11 @@ def extra(key):
     o = ''
     for book, pre, n in U.get(key, []):
         names = [f'الوحدة {i}' for i in range(1, n + 1)] if isinstance(n, int) else n
-        o += row('unit', 'حل أسئلة آخر الوحدات' + (f': {book}' if book else ''), [(t, f'{pre}-u{i}') for i, t in enumerate(names, 1)])
+        o += row('unit', 'حل أسئلة كل الدروس' if key == 'islamic' else 'حل أسئلة آخر الوحدات' + (f': {book}' if book else ''), [(t, f'{pre}-u{i}') for i, t in enumerate(names, 1)])
+    if key == 'islamic': o += row('bank', 'بنك أسئلة مع الحل <small>(من خارج أسئلة الكتاب)</small>', [(t, f'isl-bank{i}') for i, t in enumerate(ISLAMIC, 1)])
+    if key == 'arabic':
+        o += row('model', 'نماذج امتحانيّة للقصائد: الأسئلة <small>(من عنا على نمط آخر الدورات، مش أوراق وزارة)</small>', [(t, f'arabic-model-{s}-exam') for t, s in MODELS])
+        o += row('model', 'نماذج امتحانيّة للقصائد: الحل', [(t, f'arabic-model-{s}-solution') for t, s in MODELS])
     return o + (row('drill', 'أسئلة تدريب مع أجوبتها <small>(من عنا، حسب المواضيع الأكثر تكراراً بالدورات)</small>', [(t, f'{k}-drill') for t, k in T[key]]) if key in T else '')
 
 def years(key, kind, title, rows):
@@ -120,7 +132,7 @@ def subject(title, key, books, papers, schemes, solutions):
             + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + extra(key) + '</section>')
 
 body = ''.join(subject(*s) for s in S)
-count = dict(zip(('BOOKS', 'EXAMS', 'SCHEMES', 'SOLUTIONS'), (sum(len(s[i]) for s in S) for i in range(2, 6))), UNITS=sum(n if isinstance(n, int) else len(n) for b in U.values() for *_, n in b), DRILLS=sum(map(len, T.values())))
+count = dict(zip(('BOOKS', 'EXAMS', 'SCHEMES', 'SOLUTIONS'), (sum(len(s[i]) for s in S) for i in range(2, 6))), UNITS=sum(n if isinstance(n, int) else len(n) for b in U.values() for *_, n in b), DRILLS=sum(map(len, T.values())), MODELS=len(MODELS))
 page = (HERE / 'template.html').read_text(encoding='utf-8')
 for k, v in {'BODY': body, 'NAV': ''.join(a('#' + s[1], s[0]) for s in S), **count}.items():
     assert '{{' + k + '}}' in page, k
