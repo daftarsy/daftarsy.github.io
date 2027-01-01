@@ -18,6 +18,7 @@ def ours(subject, kind, *years):
         else: o.append((f'{y[:4]} {SESSION[y[4:].strip("-")]}' if y[4:] else y, O, f'{subject}-{y}-{kind}'))
     return o
 FR = '2026 2025 2024 2023 2023-old 2022 2022-old 2021 2020 2020-old 2019'.split()
+ISL = '2026 2025 2024 2023 2022 2021 2020 2020x 2020-old 2019'.split()
 LANG = '2026 2025 2024 2023 2022 2022-old 2021 2020 2019'.split()
 AR = lambda kind: [r for r in ours('arabic', kind, '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2019') if 'quneitra' not in r[2]]  # ورقة القنيطرة 2019 ناقصة
 # (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
@@ -58,9 +59,7 @@ S = [
   ours('french', 'exam', *FR), [('2026 (أول صفحة)', O, 'french-2026-scheme'), *ours('french', 'scheme', *(y for y in FR[1:] if y != '2023-old'), '2020x', '2020x-old')], ours('french', 'solution', *FR)),
  ('التربية الإسلامية', 'islamic',
   [('كتاب التربية الإسلامية', K, 'islamic-book', 'islamic')],
-  [('2026', C, 'islamic-2026'), ('2025', C, 'islamic-2025'), ('2024', C, 'islamic-2024'), ('2023', C, 'islamic-2023'), ('2022', C, 'islamic-2022'), ('2021', D, '14XkcL8Iv-2KERDg3c07hKGxJLt7hnV-w'), ('2020', C, 'islamic-2020'), ('2020 نظام قديم', C, 'islamic-2020-old'), ('2019 كل المحافظات', N, '1KEvF-y6eshD3bNuA0PnBmGxuQAGN5r_M')],
-  [('2025', D, '1pkj8epMsWyICkb31BSKE11BUUKA-u8I8'), ('2023', N, '1hN2R2VIORbRiXI7hfg3qhEoroV_3rNlI'), ('2022', N, '1IFfvhHrM6FDsIMOH1VRE7JaKI1N2-Gfx'), ('2021', K, 'islamic-2021-scheme'), ('2020', D, '1MY2MfUw5jzx8TDaXDzJC4OcAola49OXS'), ('2020 الاستثنائية', C, 'islamic-2020x-scheme'), ('2020 نظام قديم', D, '11CCV04DQ4sShqJKSuHY0fUrGlgTPoVK0'), ('2020 قديم استثنائية', C, 'islamic-2020x-old-scheme'), ('2019 كل المحافظات', N, '1aPZKNJXjXQqMrlOgzoUEDNVPG5ZxG7jl')],
-  [('2024', C, 'islamic-2024-sol'), ('2023', N, '1grXwbIGCKw6OjTKBN8m5O1HmKVmxJ8qN'), ('2023 حل تاني', C, 'islamic-2023-sol2')]),
+  ours('islamic', 'exam', *ISL), [r for r in ours('islamic', 'scheme', '2025', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2020x-old', '2019') if 'raqqa' not in r[2]], ours('islamic', 'solution', *ISL)),  # سلّم الرقة 2019 ناقص
  ('التربية المسيحية', 'christian', [],
   [('2026 (طرفها مقصوص)', D, '1fvkA-VUqg6Rb8FUBkprE1xjKYirquwtm'), ('2025', C, 'christian-2025'), ('2022', C, 'christian-2022'), ('2021', D, '154n8UxcPX-6CIV2l_38gfXN3P1Ba1AhT'), ('2020', K, 'christian-2020'), ('2019 كل المحافظات', D, '1-EGiJdxiCMHLqROyNXIvbZXWWl43EUQG')],
   [('2022', K, 'christian-2022-scheme'), ('2022 نظام قديم', K, 'christian-2022-old-scheme'), ('2020', D, '1fQI3YzP3YTPt-A098XokvWXggAcbbxMp'), ('2020 الاستثنائية', K, 'christian-2020x-scheme'), ('2019 كل المحافظات', D, '1urFH_KIl2wsPms8BCp8T2PTGrhilaEDf')], []),
