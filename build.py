@@ -19,6 +19,7 @@ def ours(subject, kind, *years):
     return o
 FR = '2026 2025 2024 2023 2023-old 2022 2022-old 2021 2020 2020-old 2019'.split()
 LANG = '2026 2025 2024 2023 2022 2022-old 2021 2020 2019'.split()
+AR = lambda kind: [r for r in ours('arabic', kind, '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2019') if 'quneitra' not in r[2]]  # ورقة القنيطرة 2019 ناقصة
 # (المادة, معرّف, كتب [(اسم, مصدر, رقم, اسم الملف)], أسئلة الدورات [(سنة, ...)], سلالم, حلول: مصدر O حلولنا والباقي للمدرّسين)
 S = [
  ('الرياضيات', 'math',
@@ -33,15 +34,7 @@ S = [
   [*((str(y), O, f'math-{y}-solution') for y in range(2026, 2020, -1)), ('2021 الاستثنائية', O, 'math-2021x-solution'), ('2020', O, 'math-2020-solution'), ('2020 الاستثنائية', O, 'math-2020x-solution'), *((f'2019 {g}', O, f'math-2019-{k}-solution') for k, g in G19), *((f'2018 {g}', O, f'math-2018-{k}-solution') for k, g in G19 if k not in ('raqqa', 'deir'))]),
  ('اللغة العربية', 'arabic',
   [('كتاب الطالب', K, 'arabic-book', 'arabic'), ('كتاب المدرّس', M, '4433', 'arabic-teacher')],
-  [('2026', C, 'arabic-2026'), ('2025', D, '1tEEGbVL-OZv4hrCaB6SSg8_0lYz36ClX'), ('2024', C, 'arabic-2024'), ('2023', C, 'arabic-2023'),
-   ('2022', C, 'arabic-2022'), ('2021', D, '19kqZymtQXeXU5SVhJEi5elysAxAXUZ5p'), ('2020', C, 'arabic-2020'), ('2020 نظام قديم', C, 'arabic-2020-old'), ('2019 كل المحافظات', D, '14kNgcSbD1XPgsWA_6H66iGRnpdCoXpii')],
-  [('2026', D, '17pUEBI8P5jK_iXScZ5IVnSfFacbYCN64'), ('2025', D, '1jzuJB9rVCKchCx-TQwJerEAYTUQ9oPjQ'), ('2024', N, '1-CMqrND0hV0ww0wrYL60JiNQSUm28xps'),
-   ('2023', D, '1lKSIu3mdhDjRomFXQ5jHwljW7ire8CVM'), ('2022', N, '1JPH3VCtarnVCWKoWiSOIVa4sZfVAzfkD'), ('2021', K, 'arabic-2021-scheme'), ('2020', N, '1tQJcRSYg5bpKzPUqYdeMwSe2URwTCEsO'),
-   ('2020 الاستثنائية', N, '1SBcOHpk-ANxwo8DDbAVRgdriS1nw2ufW'), ('2020 نظام قديم', N, '1ntjwKC6jIIHkDtt19rP4M6kNXPUebWfz'),
-   ('2020 قديم استثنائية', N, '1L9Dp7SehdMqFioCKswd_WzD6EwD4Xql6'), ('2019 كل المحافظات', D, '1CiW1_cPX19KvEjuzsT1HGE_ifKM0gZma'), ('2018 دمشق', M, '3915'), ('2018 حلب', M, '3911'), ('2018 حمص', M, '3913'), ('2018 حماة', M, '3912'),
-   ('2018 إدلب', M, '3909'), ('2018 درعا', M, '3914'), ('2018 السويداء', M, '3910'), ('2018 دير الزور', M, '3916')],
-  [('2026', N, '1nwVq-kiKgCzOc3LA0qqNU9Qz426My6Bb'), ('2024', N, '1zY6TK3Db7aX5P9BBmydIVxEP96W0_SJe'), ('2023', N, '1kpiS0irMilWD6VF5GNOeHx3QL6fgC9I6'),
-   ('2022', N, '1H8jMp_sZmxFdmsWq_U_xytURKHeHILKz')]),
+  AR('exam'), [('2026', O, 'arabic-2026-scheme'), ('2025', O, 'arabic-2025-scheme'), *ours('arabic', 'scheme', '2024', '2023', '2022', '2021', '2020', '2020x', '2020-old', '2020x-old', '2019'), *((f'2018 {g}', O, f'arabic-2018-{k}-scheme') for k, g in G19 if k in 'damascus aleppo homs hama idlib daraa sweida deir'.split())], AR('solution')),
  ('العلوم العامة', 'science',
   [('كتاب الفيزياء والكيمياء', K, 'physics-chemistry-book', 'physics-chemistry'), ('كتاب علم الأحياء والأرض', K, 'biology-book', 'biology'), ('دليل مدرّس الأحياء', M, '4422', 'biology-teacher')],
   [('2026', O, 'science-2026-exam'), ('2025', O, 'science-2025-exam'), ('2024', O, 'science-2024-exam'), ('2023', O, 'science-2023-exam'), ('2022', O, 'science-2022-exam'), ('2021', O, 'science-2021-exam'),
