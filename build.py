@@ -64,8 +64,7 @@ S = [
  ('التربية المسيحية', 'christian', [],
   CHR('exam', '2022', '2021', '2020', '2019'), CHR('scheme', '2022', '2022-old', '2020', '2020x', '2019'), CHR('solution', '2022', '2021', '2020', '2019')),
  ('اللغة الروسية', 'russian', [('كتاب الطالب', K, 'russian-book', 'russian-book')],
-  [('2026', K, 'russian-2026'), ('2025', D, '1ocmJTusBxdcxYY7Dbv8StHdL0z_pnITS'), ('2021', K, 'russian-2021')],
-  [('2022', K, 'russian-2022-scheme'), ('2020', D, '1JdChmxHIG5NiZE-eNVZCAdXVCSvJsVkV'), ('2020 الاستثنائية', K, 'russian-2020x-scheme')], []),
+  ours('russian', 'exam', '2026', '2025', '2021'), ours('russian', 'scheme', '2022', '2020', '2020x'), ours('russian', 'solution', '2026', '2025', '2021')),
  ('تكنولوجيا المعلومات', 'ict',
   [('كتاب الطالب', M, '3848', 'ict'), ('كتاب المدرّس', M, '4437', 'ict-teacher')], [], [], []),
 ]
