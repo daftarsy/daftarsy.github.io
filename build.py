@@ -102,7 +102,7 @@ def both(fid, pdf, text):
 
 def extra(key):
     row = lambda kind, title, rows: f'<h3>{title}</h3><p class="years {kind}">' + ''.join(both(fid, link(O, fid, f'{key}-{kind}-{fid}.pdf'), text) for text, fid in rows) + '</p>'
-    o = ''
+    o = row('lesson', 'شرح الجبر وحدة وحدة <small>(شرح، وحل الكتاب، وأسئلة الدورات، وآخر صفحة ملخّص)</small>', [(f'الوحدة {i}', f'algebra-unit{i}') for i in range(1, 7)]) if key == 'math' else ''
     for book, pre, n in U.get(key, []):
         names = [f'الوحدة {i}' for i in range(1, n + 1)] if isinstance(n, int) else n
         o += row('unit', 'حل أسئلة كل الدروس' if key == 'islamic' else 'حل أسئلة آخر الوحدات' + (f': {book}' if book else ''), [(t, f'{pre}-u{i}') for i, t in enumerate(names, 1)])
