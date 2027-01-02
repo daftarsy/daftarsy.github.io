@@ -127,7 +127,9 @@ def subject(title, key, books, papers, schemes, solutions):
     for text, src, fid, name in books:
         url = link(src, fid, f'{key}-book-{name}.pdf')
         out.append(a(url, f'<b>{text}</b><span>{(SRC / src / f"{fid}.pdf").stat().st_size / 1e6:.1f} ميغا</span>'))
-    return (f'<section id="{key}"><h2>{title}</h2>' + (f'<div class="books">{"".join(out)}</div>' if out else '')
+    # ورقة واحدة بوجهين لكل مادة إلها امتحان: من zubda.py
+    zubda = '' if key == 'ict' else f'<h3>الزبدة <small>(كل المادة بورقة وحدة، خدها معك قبل الامتحان)</small></h3><p class="years zubda">{both(f"{key}-zubda", link(O, f"{key}-zubda", f"{key}-zubda.pdf"), f"زبدة {title}")}</p>'
+    return (f'<section id="{key}"><h2>{title}</h2>' + (f'<div class="books">{"".join(out)}</div>' if out else '') + zubda
             + years(key, 'exam', 'أسئلة الدورات', papers) + years(key, 'scheme', 'سلالم التصحيح الرسمية', schemes)
             + years(key, 'answer', 'حلولنا', [r for r in solutions if r[1] == O])
             + years(key, 'solution', 'حلول المدرّسين', [r for r in solutions if r[1] != O]) + extra(key) + '</section>')
