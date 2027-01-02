@@ -104,6 +104,7 @@ LESSONS = dict(math=(('الجبر', 'algebra', 6), ('الهندسة', 'geometry'
 def extra(key):
     row = lambda kind, title, rows: f'<h3>{title}</h3><p class="years {kind}">' + ''.join(both(fid, link(O, fid, f'{key}-{kind}-{fid}.pdf'), text) for text, fid in rows) + '</p>'
     o = ''.join(row('lesson', f'شرح {book} وحدة وحدة <small>(شرح، وحل الكتاب، وأسئلة الدورات، وآخر صفحة ملخّص)</small>', [(f'الوحدة {i}', f'{stem}-unit{i}') for i in range(1, n + 1)]) for book, stem, n in LESSONS.get(key, ()))
+    if key == 'math': o = row('review', 'المراجعة الشاملة للجبر <small>(كل أسئلة الكتاب والدورات، وآخر صفحة ملخّص)</small>', [('الوحدة 1: الأسئلة', 'algebra-unit1-review'), ('الوحدة 1: مع الأجوبة وسلالم التصحيح', 'algebra-unit1-review-solution')]) + o
     for book, pre, n in U.get(key, []):
         names = [f'الوحدة {i}' for i in range(1, n + 1)] if isinstance(n, int) else n
         o += row('unit', 'حل أسئلة كل الدروس' if key == 'islamic' else 'حل أسئلة آخر الوحدات' + (f': {book}' if book else ''), [(t, f'{pre}-u{i}') for i, t in enumerate(names, 1)])
